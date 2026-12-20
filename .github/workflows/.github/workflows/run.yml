@@ -1,0 +1,16 @@
+name: Windows Runner
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "要在 Windows 上跑的 PowerShell 命令"
+        required: false
+        default: "systeminfo | Select-Object -First 15"
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 350
+    steps:
+      - name: Run command
+        shell: pwsh
+        run: ${{ inputs.command }}
